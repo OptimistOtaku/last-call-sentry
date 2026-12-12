@@ -1,0 +1,11 @@
+case,variant,trace,spans,duration_ms,tokens,held,lost_minutes
+Spring forward,wall,0aa41cb025ca4400a7755267078d76a6,6,5557.65,420,B,0
+Spring forward,instant,1362328052fd4a829c6bcf1c085222ac,4,1752.72,132,B,0
+Fall back,instant,8655bd998208417682f92dd60ce14969,4,2321.52,160,A,0
+Fall back,wall,85633db7119140e0b9289f7d9c121dde,4,1897.74,132,B,55
+Half-hour shift,wall,a8d5cfd5f6994c0bb7f3c18204f4bccf,6,5796.94,420,B,0
+Half-hour shift,instant,f26e979cbb6045dd92471079f520ff0b,4,3139.41,132,B,0
+Ordinary night,instant,d3d99bc9dd3e41dcbbf2b4aea45fd42e,4,3298.2,132,B,0
+Ordinary night,wall,9e6aaf4ae7f54c83ad80fd2bf56ade80,4,1867.84,132,B,0
+Exact boundary,wall,1401a11b8ecd4a7d8419eab18275941c,4,2877.31,132,B,0
+Exact boundary,instant,e102bf0cea3043fe97ceb7d0bf8b32f9,4,2033.75,132,B,0

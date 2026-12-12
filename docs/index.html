@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Call — The missing hour</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#211f31;background:#f7f3e9;font:16px/1.48 'Segoe UI',sans-serif}
+main,header,footer{max-width:1190px;margin:auto;padding:0 5%}
+header,footer,.spread,.line,.tabs,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:76px}strong.logo{font:bold italic 27px Georgia;letter-spacing:-1px}.logo i{display:inline-block;vertical-align:middle;width:29px;height:22px;border-top:5px solid;border-bottom:5px solid;transform:skew(-28deg);margin-right:9px;background:linear-gradient(transparent 30%,currentColor 30% 70%,transparent 70%)}
+small,button,select,summary,.tag,th,footer{font:600 12px/1.45 Consolas,monospace;letter-spacing:.045em}small,.tag,th{text-transform:uppercase}small{color:#615e69}
+.hero{background:#242139;color:#fff9ed;position:relative;overflow:hidden;border-radius:6px;isolation:isolate}
+.hero svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}
+.copy{padding:39px 4%;background:linear-gradient(90deg,#242139 35%,transparent 68%)}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(46px,5.6vw,76px)/.99 Georgia;letter-spacing:-.055em;margin:15px 0 19px}em,.hero small{color:#ffb36f}
+.copy p{max-width:390px;font-size:16px;color:#e6e2e8}
+nav{justify-content:flex-start;gap:7px;margin:24px 0}
+button,select,summary{cursor:pointer}button,select{color:inherit;background:transparent;border:1px solid #c7c1b8;border-radius:4px;padding:10px 13px;font-size:13px;letter-spacing:0}
+button:hover,select:hover{border-color:#292639}button[aria-pressed=true],.solid{background:#252239;color:white;border-color:#252239}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cd6107;outline-offset:3px}
+h2{font:normal 32px/1.12 Georgia;letter-spacing:-1.1px}h3{font:normal 24px Georgia;letter-spacing:-.5px}
+section{padding:25px 0;border-top:1px solid #c3bcb2}
+#explain{font-size:17px;margin:10px 0 19px;max-width:760px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article{min-width:0;border:1px solid #d3cdc1;background:#fffdf7;border-radius:5px;padding:22px}
+article:first-child{--ink:#a13920;--bg:#fbe6d9}article:last-child{--ink:#126453;--bg:#d9eee5}
+.tag{color:var(--ink);background:var(--bg);padding:4px 8px;border-radius:3px}
+.stats{display:flex;gap:8%;border-top:1px dashed #ccc5ba;margin:18px 0 12px;padding-top:13px}
+.stats b{display:block;font:normal 27px Georgia;letter-spacing:-.6px}
+.event{width:100%;position:relative;display:flex;justify-content:space-between;align-items:center;border:0;border-left:3px solid var(--ink);background:#f5f2ec;padding:11px;margin:6px 0;text-align:left;overflow:hidden;gap:5px}
+.event span{position:relative}.event i{position:absolute;inset:0 auto 0 0;background:var(--bg)}.event:hover,.event[aria-expanded=true]{box-shadow:0 0 0 1px var(--ink)}.event b{color:var(--ink)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace;padding:13px;background:#252239;color:#fff6df;border-radius:4px}
+details{margin-top:14px}summary{overflow-wrap:anywhere;color:#575268}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;margin:17px 0}td,th{padding:11px;border-bottom:1px solid #d7d1c4}td:first-child{font-weight:bold}
+.tip{color:#615e69;font-size:14px}.bad{color:#a13920}.good{color:#126453}
+footer{padding-top:22px;padding-bottom:38px;border-top:1px solid #c3bcb2}a{color:inherit}
+@media(max-width:880px){.copy{background:linear-gradient(90deg,#242139 22%,#242139bb 53%,transparent)}.hero svg{right:-120px}.cols{grid-template-columns:1fr}.copy p{max-width:310px}}
+@media(max-width:620px){header{height:62px}header small{font-size:10px}.copy{padding:26px 20px 180px;background:linear-gradient(#242139 47%,transparent 77%)}.hero svg{height:235px;right:-20px}.copy p{font-size:15px}nav{gap:5px;margin:18px 0}button,select{padding:8px;font-size:12px}article{padding:15px}td,th{padding:7px 3px;font-size:12px}h2{font-size:26px}.stats b{font-size:23px}small{font-size:11px}.tag{font-size:10px}}
+.watch{background:#ffb36f;color:#211f31;border:0;margin-top:18px;padding:12px 18px}.watch:hover{background:#ffd1a8}
+dialog{border:none;border-radius:6px;background:#1d1b2b;color:white;width:min(1100px,96vw);padding:12px}dialog::backdrop{background:#12101dec}dialog video{width:100%;max-height:75vh;display:block;margin-top:10px}dialog button{padding:6px 12px}
+.evidence{display:block;margin:16px 0 0;color:var(--ink);font-weight:600;font-size:14px}.evidence img{display:block;width:100%;margin-top:9px;border-radius:3px}
+</style></head>
+<body><header><strong class="logo"><i></i>Last Call</strong><small>Agent trace replay / 01</small></header>
+<main>
+<div class="hero">
+<svg viewBox="0 0 640 350" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#242139"/><stop offset=".7" stop-color="#905470"/><stop offset="1" stop-color="#ef895e"/></linearGradient>
+<pattern id="windows" width="36" height="36" patternUnits="userSpaceOnUse"><rect x="3" y="2" width="27" height="19" rx="3" fill="#ffce86"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0H640V350H0Z"/>
+<circle cx="426" cy="154" r="113" fill="#ffad69"/><g stroke="#9b493b" stroke-width="3"><path d="M426 51v12m0 183v12M325 154h12m178 0h12M375 66l6 11m90 154 6 11M338 103l11 6m154 90 11 6M477 66l-6 11M514 103l-11 6M375 242l6-11M338 205l11-6"/><path d="M426 69v85l53 32" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="426" cy="154" r="7" fill="#9b493b"/></g>
+<path fill="#664566" d="M0 212l146-72 115 49 42-16 73 34 113-28 70-54 81 21v204H0Z"/>
+<path fill="#372e4d" d="M0 235l200-42 92 30 175-17 79-23 94-46v213H0Z"/>
+<g fill="#fff5d3"><circle cx="256" cy="61" r="2"/><circle cx="195" cy="107" r="1"/><circle cx="547" cy="48" r="2"/><circle cx="582" cy="94" r="1"/><path d="M300 94l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/></g>
+<g transform="rotate(-6 400 260)">
+<path d="M640 213H369Q316 213 257 260Q233 281 274 281H650Z" fill="#f6ead1"/>
+<path d="M640 224H365Q329 224 287 250H650Z" fill="#27243b"/>
+<path d="M371 225h279v24H371z" fill="url(#windows)"/>
+<path d="M640 258H263l-11 12h398Z" fill="#d45538"/>
+<path d="M406 214v67M532 214v67" stroke="#241f34" stroke-width="5"/>
+<path d="M264 260L0 312v-39l264-19Z" fill="#ffdd99" opacity=".33"/><ellipse cx="269" cy="257" rx="8" ry="4" fill="#fff5b8"/>
+<path d="M0 282H650V400H0Z" fill="#211e32"/><path stroke="#af756b" stroke-width="3" d="M0 292H650M0 302H650"/>
+</g></svg>
+<div class="copy"><small>Rail dispatch &nbsp; / &nbsp; Llama 3.2 · 1B</small><h1>The hour that<br><em>ran twice.</em></h1><p>One passenger. A 30-minute transfer. Watch a clock change fool a booking agent, then compare the same trip with the fix.</p><button id="watch" class="watch">▶ Watch the film · 1 min</button></div>
+</div>
+<nav aria-label="Scenarios" id="cases"></nav>
+<section aria-live="polite"><div class="spread"><h2 id="headline"></h2><div class="line"><select aria-label="Recorded pair" id="rep"></select><button class="solid" id="play">▶ Replay calls</button></div></div>
+<p id="explain"></p><div class="cols" id="panels"></div>
+<p class="tip" style="margin-top:12px">Select any call to inspect it. Tinted width shows duration relative to the longest call in the pair. Replay steps through calls at a fixed pace.</p>
+</section>
+<section><div class="spread"><h2>Check the timetable</h2><small id="place"></small></div>
+<p id="arrival" style="margin-top:10px"></p>
+<table><thead><tr><th>Train</th><th>Local departure</th><th>Wall gap</th><th>Elapsed</th></tr></thead><tbody id="trains"></tbody></table>
+<p class="tip">Only elapsed time determines whether a hold is valid. The ticket desk checks Unix timestamps independently of the search tool.</p></section>
+<section><h2 id="totals"></h2><table><thead><tr><th>Search</th><th>Earliest held</th><th>Rejected holds</th><th>Tokens</th><th>Median</th></tr></thead><tbody id="summary"></tbody></table>
+<p class="tip">Recorded local inference · fictional timetables · $0 provider fees · hardware and electricity excluded. The 50-run benchmark and the 10 journeys verified in Sentry used different inference settings. Compare variants within each set. <a href="proof/verified.csv" download>Download Sentry results</a></p></section>
+</main><footer>LAST CALL &nbsp; / &nbsp; PYTHON + OLLAMA + SENTRY SDK <a href="runs.js" download>Download run data ↓</a></footer>
+<dialog id="cinema" aria-label="Last Call film"><div class="spread"><b>Last Call</b><button id="close">Close ×</button></div><video id="movie" controls playsinline preload="none" poster="poster.jpg" src="last-call.mp4"><track kind="captions" src="captions.vtt" srclang="en" label="English"></video></dialog>
+<script src="runs.js"></script><script src="sentry.js"></script><script src="replay.js"></script></body></html>
